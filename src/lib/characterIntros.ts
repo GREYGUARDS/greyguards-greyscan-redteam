@@ -1,7 +1,7 @@
 import freyaFilm from '@/assets/character-intros/freya-introduction.mp4.asset.json';
-import erinFilm from '@/assets/character-intros/erin-introduction.mp4.asset.json';
+import erinFilm from '@/assets/character-intros/erin-sofa-introduction.mp4.asset.json';
 import freyaPoster from '@/assets/character-intros/freya-poster.jpg.asset.json';
-import erinPoster from '@/assets/character-intros/erin-poster.jpg.asset.json';
+import erinPoster from '@/assets/character-intros/erin-sofa-poster.jpg.asset.json';
 
 export interface CharacterIntro {
   characterId: string;
