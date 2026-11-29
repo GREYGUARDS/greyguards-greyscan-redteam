@@ -2,8 +2,12 @@ import freyaFilm from '@/assets/character-intros/freya-introduction.mp4.asset.js
 import erinFilm from '@/assets/character-intros/erin-sofa-introduction.mp4.asset.json';
 import freyaPoster from '@/assets/character-intros/freya-poster.jpg.asset.json';
 import erinPoster from '@/assets/character-intros/erin-sofa-poster.jpg.asset.json';
+import erinStudentFilm from '@/assets/character-intros/erin-student-introduction.mp4.asset.json';
+import erinStudentPoster from '@/assets/character-intros/erin-student-poster.jpg.asset.json';
 
 export interface CharacterIntro {
+  variant?: string;
+  title?: string;
   characterId: string;
   name: string;
   handle: string;
@@ -18,4 +22,6 @@ export const CHARACTER_INTROS: CharacterIntro[] = [
     summary: 'Freya challenges climate promises and asks companies to publish evidence rather than polished assurances.' },
   { characterId: 'gg12', name: 'Erin Walsh', handle: '@erinactually_GG12', url: erinFilm.url, poster: erinPoster.url,
     summary: 'Erin asks people to check the whole story rather than judge someone from an edited clip.' },
+  { characterId: 'gg12', variant: 'student-flat', title: 'Student-flat introduction', name: 'Erin Walsh', handle: '@erinactually_GG12', url: erinStudentFilm.url, poster: erinStudentPoster.url,
+    summary: 'Erin introduces her scepticism about government and news reporting, urging people to stay alert and question what they hear.' },
 ];

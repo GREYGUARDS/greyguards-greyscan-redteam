@@ -40,9 +40,9 @@ const demos: CatalogueEntry[] = SIMULATION_COMPANIES.flatMap(company => (getDemo
 })));
 
 const introductions: CatalogueEntry[] = CHARACTER_INTROS.map(intro => ({
-  id: `library:${intro.characterId}:intro`, brand: intro.name, session: 'Character library', origin: 'library',
+  id: `library:${intro.characterId}:${intro.variant ?? 'intro'}`, brand: intro.name, session: 'Character library', origin: 'library',
   intro, content: intro.summary, source: intro.handle, offset: 0,
-  channel: 'TikTok', phase: 'Introduction', status: 'Introduction',
+  channel: 'TikTok', phase: 'Introduction', status: intro.title ?? 'Introduction',
 }));
 
 function Filter({ label, value, onChange, options }: { label: string; value: string; onChange: (value: string) => void; options: string[] }) {

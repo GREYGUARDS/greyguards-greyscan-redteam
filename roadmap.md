@@ -1,6 +1,6 @@
 # Current work
 
-- [ ] Create a separate late-night Erin student-flat introduction with the new script and South Wales accent; existing intro unchanged. Longer model rejected input; reference-compatible model blocked underwear scene. Await user approval for lounge shorts instead.
+- [x] Create a separate late-night Erin student-flat introduction in lounge shorts: two matched ten-second clips joined, full transcript checked, phone/laptop playback and both character-page introductions verified; existing sofa clip unchanged. South Wales accent requested, accent/lip sync need listening review.
 
 - [x] Replace Erin’s introduction with the approved ten-second sofa selfie; transcript matches, signed-in phone/laptop playback and download control checked, seven regression tests passed. Mild South Wales accent and exasperated delivery requested; accent and lip sync need listening review.
 

@@ -4,13 +4,21 @@ import profiles from '../src/lib/characterProfiles.json';
 import { filterCatalogue, type CatalogueEntry } from '../src/lib/injectCatalogue';
 
 test('introductions retain Freya and Erin’s stable library identities', () => {
-  expect(CHARACTER_INTROS.map(c => c.characterId)).toEqual(['gg05', 'gg12']);
+  expect([...new Set(CHARACTER_INTROS.map(c => c.characterId))]).toEqual(['gg05', 'gg12']);
   for (const intro of CHARACTER_INTROS) {
     const profile = profiles.find(p => p.code.toLowerCase() === intro.characterId);
     expect(profile?.name).toBe(intro.name);
     expect(profile?.handle).toBe(intro.handle);
     expect(intro.url).toMatch(/\.mp4$/);
   }
+});
+
+test('Erin’s student-flat test is separate and preserves her existing sofa introduction', () => {
+  const erin = CHARACTER_INTROS.filter(c => c.characterId === 'gg12');
+  expect(erin).toHaveLength(2);
+  expect(erin.find(c => !c.variant)?.url).toContain('erin-sofa-introduction.mp4');
+  expect(erin.find(c => c.variant === 'student-flat')?.url).toContain('erin-student-introduction.mp4');
+  expect(new Set(CHARACTER_INTROS.map(c => `${c.characterId}:${c.variant ?? 'intro'}`)).size).toBe(CHARACTER_INTROS.length);
 });
 
 test('library introductions can be filtered independently of demo and saved media', () => {
