@@ -45,7 +45,7 @@ const ScenarioSchema = z.object({
 const InjectsInputSchema = z.object({
   scenario: ScenarioSchema,
   brandName: z.string().min(1).max(100),
-  duration: z.number().min(1).max(180),
+  duration: z.number().min(1).max(240),
   brandContext: z.string().max(12000).optional(),
 });
 

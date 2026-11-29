@@ -39,7 +39,7 @@ function getClientIp(req: Request): string {
 // Input validation schema
 const ScenarioInputSchema = z.object({
   brandName: z.string().min(1).max(100),
-  duration: z.number().min(1).max(180),
+  duration: z.number().min(1).max(240),
   userScenario: z.string().max(5000).optional(),
   scenarioCategory: z.string().max(50).optional(),
   brandContext: z.string().max(12000).optional(),
