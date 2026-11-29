@@ -1,5 +1,7 @@
 # Current work
 
+- [ ] Create a separate late-night Erin student-flat introduction with the new script and South Wales accent; existing intro unchanged. Longer model rejected input; reference-compatible model blocked underwear scene. Await user approval for lounge shorts instead.
+
 - [x] Replace Erin’s introduction with the approved ten-second sofa selfie; transcript matches, signed-in phone/laptop playback and download control checked, seven regression tests passed. Mild South Wales accent and exasperated delivery requested; accent and lip sync need listening review.
 
 - [x] Create ten-second talking introductions for Freya Collins (red-haired reference) and Erin Walsh (dark-haired reference); sandbox catalogue and character previews added without changing demo timelines. Both played on phone/laptop, download checked, transcripts matched, 12 focused tests passed. British regional accents requested; accent and lip sync not independently listened to/verified.
