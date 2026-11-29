@@ -15,7 +15,7 @@ test('introductions retain Freya and Erin’s stable library identities', () => 
 
 test('Erin’s student-flat test is separate and preserves her existing sofa introduction', () => {
   const erin = CHARACTER_INTROS.filter(c => c.characterId === 'gg12');
-  expect(erin).toHaveLength(2);
+  expect(erin).toHaveLength(3);
   expect(erin.find(c => !c.variant)?.url).toContain('erin-sofa-introduction.mp4');
   expect(erin.find(c => c.variant === 'student-flat')?.url).toContain('erin-student-introduction.mp4');
   expect(new Set(CHARACTER_INTROS.map(c => `${c.characterId}:${c.variant ?? 'intro'}`)).size).toBe(CHARACTER_INTROS.length);
