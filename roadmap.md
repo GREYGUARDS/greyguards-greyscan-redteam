@@ -1,5 +1,7 @@
 # Current work
 
+- [x] Create ten-second talking introductions for Freya Collins (red-haired reference) and Erin Walsh (dark-haired reference); sandbox catalogue and character previews added without changing demo timelines. Both played on phone/laptop, download checked, transcripts matched, 12 focused tests passed. British regional accents requested; accent and lip sync not independently listened to/verified.
+
 - [ ] Board Half-Day Prompt 1: application transcript writes/reads removed, fresh agreement and Blue shutdown prepared; listening blocked because AI Gateway diagnostics retained synthetic room text despite store:false. Requires verified diagnostic payload suppression before live verification; ten-minute test stopped at the privacy failure.
 - [ ] Board Half-Day Prompts 2–6: session lengths, shared cast, profiles, retention and live debrief (await sequential review after Prompt 1)
 

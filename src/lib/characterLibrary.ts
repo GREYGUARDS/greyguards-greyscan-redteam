@@ -1,4 +1,5 @@
 import profiles from './characterProfiles.json';
+import { CHARACTER_INTROS } from './characterIntros';
 /** Reusable fictional cast for exercises. Names are generic so characters can appear in any scenario. */
 const stills = import.meta.glob('@/assets/characters/*.asset.json', { eager: true, import: 'default' }) as Record<string, { url: string }>;
 const pick = (film: string, labels: string[]) =>
@@ -29,13 +30,14 @@ const coreIds = ['truth-seeker', 'worried-mum', 'firefighter', 'young-renter'];
 export const CAST: CastMember[] = [...profiles.map(profile => {
   const id = coreIds[profile.page - 1] ?? profile.code.toLowerCase();
   const existing = EXISTING_CAST.find(c => c.id === id);
+  const intro = CHARACTER_INTROS.find(c => c.characterId === id);
   return {
     id, code: profile.code, name: profile.name, handle: profile.handle, group: profile.group,
     kind: (profile.page === 1 || (profile.page >= 5 && profile.page <= 20) ? 'Content creator' : 'Member of the public') as CastKind,
     voice: profile.fields['VOICE AND LOOK'], description: profile.fields['DEFAULT STANCE'], roles: profile.roles,
     positiveWhen: profile.fields['TURNS POSITIVE WHEN'], bestFit: profile.fields['BEST FIT'], typicalLines: profile.fields['TYPICAL LINES'],
-    usedIn: existing?.usedIn ?? [],
-    stills: [...profile.stills.map(s => ({ label: s.label, url: Object.entries(references).find(([key]) => key.endsWith(`/${s.asset}`))?.[1].url ?? '' })).filter(s => s.url), ...(existing?.stills ?? [])],
+    usedIn: intro ? [...(existing?.usedIn ?? []), 'Sandbox introduction'] : existing?.usedIn ?? [],
+    stills: [...(intro ? [{ label: 'Introduction', url: intro.poster }] : []), ...profile.stills.map(s => ({ label: s.label, url: Object.entries(references).find(([key]) => key.endsWith(`/${s.asset}`))?.[1].url ?? '' })).filter(s => s.url), ...(existing?.stills ?? [])],
   };
 }), ...EXISTING_CAST.filter(c => c.kind === 'Newsreader')];
 

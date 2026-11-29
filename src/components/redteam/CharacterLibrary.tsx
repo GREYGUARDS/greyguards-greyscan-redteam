@@ -8,6 +8,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
+import { CHARACTER_INTROS } from '@/lib/characterIntros';
+import CharacterIntroPreview from './CharacterIntroPreview';
 
 const KEY = 'greyscan-custom-cast';
 const shrink = (file: File) => new Promise<string>((resolve, reject) => {
@@ -44,6 +46,7 @@ export default function CharacterLibrary({ onCreate }: { onCreate?: (draft: Char
   if (adding) return <NewCharacter onCancel={() => setAdding(false)} onSave={c => { setCustom(x => [...x, c]); setAdding(false); setId(c.id); }} />;
   if (person) {
     const reference = chosen ?? person.stills[0]?.url;
+    const intro = CHARACTER_INTROS.find(c => c.characterId === person.id);
     const create = (kind: CharacterDraft['kind']) => onCreate?.({ name: person.name, voice: person.voice, handle: person.handle, referenceUrl: reference, kind });
     return <div className="space-y-5 pb-3">
       <Button variant="ghost" size="sm" onClick={() => { setId(null); setChosen(null); }}><ChevronLeft className="mr-1 h-4 w-4" />All characters</Button>
@@ -51,6 +54,7 @@ export default function CharacterLibrary({ onCreate }: { onCreate?: (draft: Char
       <div className="grid gap-4 sm:grid-cols-2"><section className="space-y-2"><h4 className="text-sm font-semibold">Voice & look</h4><p className="text-sm text-muted-foreground">{person.voice}</p><h4 className="pt-2 text-sm font-semibold">Default stance</h4><p className="text-sm text-muted-foreground">{person.description}</p></section><section className="space-y-2">{person.positiveWhen && <><h4 className="text-sm font-semibold">Turns positive when</h4><p className="text-sm text-muted-foreground">{person.positiveWhen}</p></>}{person.bestFit && <><h4 className="pt-2 text-sm font-semibold">Best fit</h4><p className="text-sm text-muted-foreground">{person.bestFit}</p></>}{person.typicalLines && <p className="text-sm italic">{person.typicalLines}</p>}</section></div>
       <p className="text-xs text-muted-foreground">Appears in: {person.usedIn.join(' · ') || 'Not used yet'}</p>
       {onCreate && <div className="flex flex-wrap gap-2 border-y border-border py-3"><Button onClick={() => create(person.kind === 'Newsreader' ? 'news' : 'influencer')}><Video className="mr-2 h-4 w-4" />Create video with {person.name}</Button><Button variant="outline" onClick={() => create('facebook')}><MessageCircle className="mr-2 h-4 w-4" />Create post</Button></div>}
+      {intro && <CharacterIntroPreview key={intro.characterId} intro={intro} />}
       <h4 className="text-sm font-semibold">Reference stills · {person.stills.length}</h4>
       {!person.stills.length && <p className="text-sm text-muted-foreground">No reference photos supplied.</p>}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{person.stills.map((s, i) => <Button key={`${s.url}:${i}`} variant="outline" onClick={() => setChosen(s.url)} aria-label={`Select ${person.name} reference ${i + 1}`} aria-pressed={reference === s.url} className={`relative block h-auto min-w-0 overflow-hidden p-0 text-left ${reference === s.url ? 'border-primary ring-2 ring-primary' : ''}`}><img src={s.url} alt={`${person.name} · ${s.label}`} loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />{reference === s.url && <Check className="absolute right-2 top-2 h-6 w-6 rounded bg-background p-1 text-primary" />}<span className="block whitespace-normal p-2 text-xs">{s.label}</span></Button>)}</div>

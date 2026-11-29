@@ -1,16 +1,18 @@
 import type { Inject } from '@/pages/RedTeam';
 import type { Tables } from '@/integrations/supabase/types';
+import type { CharacterIntro } from './characterIntros';
 
 export interface CatalogueEntry {
   id: string;
   brand: string;
   session: string;
-  origin: 'demo' | 'saved';
+  origin: 'demo' | 'saved' | 'library';
   channel: string;
   phase: string;
   status: string;
   inject?: Inject;
   saved?: Tables<'exercise_injects'>;
+  intro?: CharacterIntro;
   companyId?: string;
   content: string;
   source: string;
