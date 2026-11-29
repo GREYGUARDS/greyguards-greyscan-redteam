@@ -3,6 +3,8 @@ import erinFilm from '@/assets/character-intros/erin-sofa-introduction.mp4.asset
 import freyaPoster from '@/assets/character-intros/freya-poster.jpg.asset.json';
 import erinPoster from '@/assets/character-intros/erin-sofa-poster.jpg.asset.json';
 import erinStudentFilm from '@/assets/character-intros/erin-student-introduction.mp4.asset.json';
+import erinMirrorFilm from '@/assets/character-intros/erin-mirror-introduction.mp4.asset.json';
+import erinMirrorPoster from '@/assets/character-intros/erin-mirror-poster.jpg.asset.json';
 import erinStudentPoster from '@/assets/character-intros/erin-student-poster.jpg.asset.json';
 
 export interface CharacterIntro {
@@ -24,4 +26,6 @@ export const CHARACTER_INTROS: CharacterIntro[] = [
     summary: 'Erin asks people to check the whole story rather than judge someone from an edited clip.' },
   { characterId: 'gg12', variant: 'student-flat', title: 'Student-flat introduction', name: 'Erin Walsh', handle: '@erinactually_GG12', url: erinStudentFilm.url, poster: erinStudentPoster.url,
     summary: 'Erin introduces her scepticism about government and news reporting, urging people to stay alert and question what they hear.' },
+  { characterId: 'gg12', variant: 'hallway-mirror', title: 'Hallway-mirror introduction', name: 'Erin Walsh', handle: '@erinactually_GG12', url: erinMirrorFilm.url, poster: erinMirrorPoster.url,
+    summary: 'Erin argues that stories vanishing from feeds signal something is wrong, urging people to check timestamps and resist being gaslit.' },
 ];
