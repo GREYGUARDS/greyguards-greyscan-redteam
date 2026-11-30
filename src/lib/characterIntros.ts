@@ -10,6 +10,10 @@ import sophieFilm from '@/assets/character-intros/sophie-introduction.mp4.asset.
 import sophiePoster from '@/assets/character-intros/sophie-poster.jpg.asset.json';
 import rosieFilm from '@/assets/character-intros/rosie-introduction.mp4.asset.json';
 import rosiePoster from '@/assets/character-intros/rosie-poster.jpg.asset.json';
+import leahFilm from '@/assets/character-intros/leah-introduction.mp4.asset.json';
+import leahPoster from '@/assets/character-intros/leah-poster.jpg.asset.json';
+import chloeFilm from '@/assets/character-intros/chloe-introduction.mp4.asset.json';
+import chloePoster from '@/assets/character-intros/chloe-poster.jpg.asset.json';
 
 export interface CharacterIntro {
   variant?: string;
@@ -36,4 +40,8 @@ export const CHARACTER_INTROS: CharacterIntro[] = [
     summary: 'Sophie mocks high student rents and asks renters to post suspicious landlord notices so they can be checked.' },
   { characterId: 'gg19', name: 'Rosie Hall', handle: '@rosiecreates_GG19', url: rosieFilm.url, poster: rosiePoster.url,
     summary: 'Rosie says she wants proof of real changes, not pledges, when a brand she loves claims to have gone green.' },
+  { characterId: 'gg13', name: 'Leah Carter', handle: '@leahfitlife_GG13', url: leahFilm.url, poster: leahPoster.url,
+    summary: 'Leah says she is not sponsored and wants brands to show what is really in the products people put in their bodies.' },
+  { characterId: 'gg16', name: 'Chloe Evans', handle: '@chloetravels_GG16', url: chloeFilm.url, poster: chloePoster.url,
+    summary: 'Chloe promises honest budget-travel reports on delays, refunds and declined cards, and to call out any company that lets her down.' },
 ];
