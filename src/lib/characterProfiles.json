@@ -144,8 +144,16 @@
     },
     "stills": [
       {
-        "label": "Reference scene",
-        "asset": "gg05_reference_1.jpg.asset.json"
+        "label": "Park · smiling",
+        "asset": "gg05_film_1.jpg.asset.json"
+      },
+      {
+        "label": "Park · making her point",
+        "asset": "gg05_film_2.jpg.asset.json"
+      },
+      {
+        "label": "Park · calm to camera",
+        "asset": "gg05_film_3.jpg.asset.json"
       }
     ],
     "roles": [
@@ -366,8 +374,16 @@
     },
     "stills": [
       {
-        "label": "Reference scene",
-        "asset": "gg13_reference_1.jpg.asset.json"
+        "label": "Gym · to camera",
+        "asset": "gg13_film_1.jpg.asset.json"
+      },
+      {
+        "label": "Gym · mid-sentence",
+        "asset": "gg13_film_2.jpg.asset.json"
+      },
+      {
+        "label": "Gym · wry smile",
+        "asset": "gg13_film_3.jpg.asset.json"
       }
     ],
     "roles": [
@@ -448,8 +464,16 @@
     },
     "stills": [
       {
-        "label": "Reference scene",
-        "asset": "gg16_reference_1.jpg.asset.json"
+        "label": "Airport · smiling",
+        "asset": "gg16_film_1.jpg.asset.json"
+      },
+      {
+        "label": "Airport · chatting",
+        "asset": "gg16_film_2.jpg.asset.json"
+      },
+      {
+        "label": "Airport · excited",
+        "asset": "gg16_film_3.jpg.asset.json"
       }
     ],
     "roles": [
