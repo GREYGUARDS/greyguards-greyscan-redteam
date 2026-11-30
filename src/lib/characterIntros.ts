@@ -6,6 +6,10 @@ import erinStudentFilm from '@/assets/character-intros/erin-student-introduction
 import erinMirrorFilm from '@/assets/character-intros/erin-mirror-introduction.mp4.asset.json';
 import erinMirrorPoster from '@/assets/character-intros/erin-mirror-poster.jpg.asset.json';
 import erinStudentPoster from '@/assets/character-intros/erin-student-poster.jpg.asset.json';
+import sophieFilm from '@/assets/character-intros/sophie-introduction.mp4.asset.json';
+import sophiePoster from '@/assets/character-intros/sophie-poster.jpg.asset.json';
+import rosieFilm from '@/assets/character-intros/rosie-introduction.mp4.asset.json';
+import rosiePoster from '@/assets/character-intros/rosie-poster.jpg.asset.json';
 
 export interface CharacterIntro {
   variant?: string;
@@ -28,4 +32,8 @@ export const CHARACTER_INTROS: CharacterIntro[] = [
     summary: 'Erin introduces her scepticism about government and news reporting, urging people to stay alert and question what they hear.' },
   { characterId: 'gg12', variant: 'hallway-mirror', title: 'Hallway-mirror introduction', name: 'Erin Walsh', handle: '@erinactually_GG12', url: erinMirrorFilm.url, poster: erinMirrorPoster.url,
     summary: 'Erin argues that stories vanishing from feeds signal something is wrong, urging people to check timestamps and resist being gaslit.' },
+  { characterId: 'gg07', name: 'Sophie Bennett', handle: '@rentisbroken_GG07', url: sophieFilm.url, poster: sophiePoster.url,
+    summary: 'Sophie mocks high student rents and asks renters to post suspicious landlord notices so they can be checked.' },
+  { characterId: 'gg19', name: 'Rosie Hall', handle: '@rosiecreates_GG19', url: rosieFilm.url, poster: rosiePoster.url,
+    summary: 'Rosie says she wants proof of real changes, not pledges, when a brand she loves claims to have gone green.' },
 ];
