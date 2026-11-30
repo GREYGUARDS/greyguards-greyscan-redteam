@@ -1,3 +1,4 @@
+import { loadPrivateMedia } from '@/lib/privateMedia';
 import { useEffect, useState } from 'react';
 import { Camera, RefreshCw, Sparkles } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -55,7 +56,7 @@ export default function HostedPhotoStudio({ sessionId, brand, scenario, onPrepar
   };
   const check = async (id: string) => {
     const data = await invoke({ action: 'status', jobId: id }); setJob(data.job);
-    if (data.job.imageUrl) { setFrame(data.job.imageUrl); setFinal(true); }
+    if (data.job.storage_path) { setFrame(await loadPrivateMedia('exercise-photos', data.job.storage_path)); setFinal(true); }
     if (data.job.error_message) setError(data.job.error_message);
     return data.job as PhotoJob;
   };

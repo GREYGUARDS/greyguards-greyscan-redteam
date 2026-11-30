@@ -51,11 +51,11 @@ const TeamJoin = ({ onJoinSession, onBack, allowAllTeams = false }: TeamJoinProp
       }
 
       const { data: teams } = await supabase
-        .rpc("list_session_team_slots", { _session_id: session.id });
+        .rpc("list_session_team_slots", { _session_id: session.id, _code: session.session_code });
 
       const full = { ...session, teams: teams || [] };
       if (!allowAllTeams) {
-        const { data: teamId, error: joinError } = await supabase.rpc("join_exercise_team", { _session_id: session.id, _team_type: "blue", _team_name: "Blue Team" });
+        const { data: teamId, error: joinError } = await supabase.rpc("join_exercise_team", { _session_id: session.id, _team_type: "blue", _team_name: "Blue Team", _code: session.session_code });
         if (joinError) throw joinError;
         toast.success("Joined the exercise");
         onJoinSession(session.id, teamId as string, "blue", full);
@@ -98,6 +98,7 @@ const TeamJoin = ({ onJoinSession, onBack, allowAllTeams = false }: TeamJoinProp
           _session_id: sessionData.id,
           _team_type: selectedTeam,
           _team_name: finalTeamName,
+          _code: sessionData.session_code,
         });
 
       if (error) throw error;

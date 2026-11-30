@@ -30,7 +30,6 @@ serve(async (req) => {
     }
     
     const { brandName } = parseResult.data;
-    console.log('Discovering people for brand:', brandName);
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -99,7 +98,6 @@ serve(async (req) => {
     const aiData = await aiResponse.json();
     const aiContent = aiData.choices[0]?.message?.content || '[]';
     
-    console.log('AI response:', aiContent);
     
     // Parse the AI response
     let people = [];
@@ -143,7 +141,7 @@ serve(async (req) => {
       }
     }
 
-    console.log(`Discovered and stored ${insertedPeople.length} people for ${brandName}`);
+    console.log('People discovery completed:', insertedPeople.length);
 
     return new Response(
       JSON.stringify({ 

@@ -283,10 +283,11 @@ const BlueTeamDashboard = ({ sessionId, teamId, sessionData, onLeave, onComplete
     let strengths: string[] = [];
     let weaknesses: string[] = [];
     let wasCorrect = false;
+    let recorded = false; // true once the server has saved its own assessment
     setIsEvaluating(true);
     try {
       const { data, error } = await supabase.functions.invoke("evaluate-crisis-response", {
-        body: { injectContent: inject.content, injectType: inject.inject_type, customResponse: text, brandName: session.brand_name, scenarioTitle: session.scenario_title }
+        body: { injectContent: inject.content, injectType: inject.inject_type, customResponse: text, brandName: session.brand_name, scenarioTitle: session.scenario_title, record: { sessionId, teamId, injectId: inject.id } }
       });
       if (data && !error) {
         effectiveness = data.effectiveness || 50;
@@ -294,6 +295,7 @@ const BlueTeamDashboard = ({ sessionId, teamId, sessionData, onLeave, onComplete
         strengths = data.strengths || [];
         weaknesses = data.weaknesses || [];
         wasCorrect = data.wasCorrect || effectiveness >= 65;
+        recorded = data.recorded === true;
         playSound(wasCorrect ? "success" : "error");
       } else throw error ?? new Error("No evaluation");
     } catch (err) {
@@ -321,7 +323,8 @@ const BlueTeamDashboard = ({ sessionId, teamId, sessionData, onLeave, onComplete
       setNarrativeControl(prev => Math.max(0, prev - 3));
     }
     markResponded(inject.id);
-    await supabase.from("exercise_responses").insert({
+    // Scores are set on the server: either by the assessment above or, on this fallback path, by the database.
+    if (!recorded) await supabase.from("exercise_responses").insert({
       session_id: sessionId, team_id: teamId, inject_id: inject.id,
       response_label: text.substring(0, 50), response_type: "custom", effectiveness: Math.round(effectiveness),
       response_time_seconds: responseTime, was_correct: wasCorrect, custom_response: text

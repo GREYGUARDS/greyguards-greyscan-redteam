@@ -1,3 +1,4 @@
+import { STAFF_ONLY_AI_NOTE, isAccessDenied } from "@/lib/staffOnlyAi";
 import { useCallback, useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -108,7 +109,7 @@ export function AIEngineExposure({ brandName, demoMode = false }: AIEngineExposu
       setCheckedAt(data?.checkedAt || new Date().toISOString());
     } catch (err) {
       console.warn("AI engine check failed:", err);
-      setError("AI engine check unavailable right now.");
+      setError(isAccessDenied(err) ? STAFF_ONLY_AI_NOTE : "AI engine check unavailable right now.");
     } finally {
       setLoading(false);
       setStoriesLoading(false);

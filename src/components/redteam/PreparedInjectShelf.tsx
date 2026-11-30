@@ -1,3 +1,4 @@
+import { withVideoUrl } from '@/lib/privateMedia';
 import InjectVideoPlayer from './InjectVideoPlayer';
 import { useEffect, useState } from 'react';
 import { Eye, Send, Video, MessageSquare } from 'lucide-react';
@@ -20,7 +21,7 @@ function Thumbnail({ inject }: { inject: ReadyInject }) {
   useEffect(() => {
     if (!inject.video_storage_path) return;
     let cancelled = false;
-    void supabase.functions.invoke('hosted-video-inject', { body: { action: 'status', sessionId: inject.session_id, jobId: inject.id } }).then(({ data }) => { if (!cancelled) setUrl(data?.job?.videoUrl ?? null); });
+    void supabase.functions.invoke('hosted-video-inject', { body: { action: 'status', sessionId: inject.session_id, jobId: inject.id } }).then(({ data }) => withVideoUrl(data?.job)).then(job => { if (!cancelled) setUrl(job?.videoUrl ?? null); });
     return () => { cancelled = true; };
   }, [inject.id, inject.session_id, inject.video_storage_path]);
   const visual = inject.artefact as unknown as HostedArtefact | null;
@@ -46,7 +47,7 @@ export default function PreparedInjectShelf({ sessionId, isActive, refreshKey, o
     setSelected(inject); setPreviewUrl(null);
     if (inject.video_storage_path) {
       const { data, error } = await supabase.functions.invoke('hosted-video-inject', { body: { action: 'status', sessionId, jobId: inject.id } });
-      if (error) toast.error('Video preview could not be loaded.'); else setPreviewUrl(data?.job?.videoUrl ?? null);
+      if (error) toast.error('Video preview could not be loaded.'); else setPreviewUrl((await withVideoUrl(data?.job))?.videoUrl ?? null);
     }
   };
   const fire = async (inject: ReadyInject) => {

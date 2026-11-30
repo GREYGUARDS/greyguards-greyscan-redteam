@@ -3,8 +3,8 @@ import { CHARACTER_INTROS } from '../src/lib/characterIntros';
 import profiles from '../src/lib/characterProfiles.json';
 import { filterCatalogue, type CatalogueEntry } from '../src/lib/injectCatalogue';
 
-test('introductions retain Freya and Erin’s stable library identities', () => {
-  expect([...new Set(CHARACTER_INTROS.map(c => c.characterId))]).toEqual(['gg05', 'gg12']);
+test('introductions retain each character’s stable library identity', () => {
+  expect([...new Set(CHARACTER_INTROS.map(c => c.characterId))]).toEqual(['gg05', 'gg12', 'gg07', 'gg19']);
   for (const intro of CHARACTER_INTROS) {
     const profile = profiles.find(p => p.code.toLowerCase() === intro.characterId);
     expect(profile?.name).toBe(intro.name);

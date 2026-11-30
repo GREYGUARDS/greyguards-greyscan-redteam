@@ -1,3 +1,4 @@
+import { STAFF_ONLY_AI_NOTE, isAccessDenied } from "@/lib/staffOnlyAi";
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Lightbulb, Loader2 } from "lucide-react";
@@ -38,6 +39,10 @@ const StrategicRecommendations = ({
           }
         );
 
+        if (error && isAccessDenied(error)) {
+          setRecommendations(STAFF_ONLY_AI_NOTE);
+          return;
+        }
         if (error) {
           console.error("Error generating recommendations:", error);
           toast({

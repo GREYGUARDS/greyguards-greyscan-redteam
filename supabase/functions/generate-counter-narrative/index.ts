@@ -1,4 +1,5 @@
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
+import { verifyCaller, userHasBrand } from "../_shared/operator-auth.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
@@ -64,7 +65,8 @@ serve(async (req) => {
 
   // Require authentication (anonymous/guest sessions count as authenticated)
   const authHeader = req.headers.get("Authorization");
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+  const caller = authHeader ? await verifyCaller(req) : null;
+  if (!caller) {
     return new Response(
       JSON.stringify({ error: "Authentication required" }),
       { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -84,6 +86,12 @@ serve(async (req) => {
     }
     
     const { brand, topTopics, sentimentSummary, riskLevel } = parseResult.data;
+
+    if (!caller.isOperator && !(await userHasBrand(caller.userId, brand))) {
+      return new Response(JSON.stringify({ error: "Not authorised for this brand" }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     if (!LOVABLE_API_KEY) {

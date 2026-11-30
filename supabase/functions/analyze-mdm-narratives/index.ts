@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { verifyCaller, userHasBrand } from "../_shared/operator-auth.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
@@ -58,18 +59,20 @@ serve(async (req) => {
       global: { headers: { Authorization: authHeader || '' } }
     });
     
-    let userId: string | null = null;
-    try {
-      const { data: { user } } = await supabase.auth.getUser();
-      userId = user?.id || null;
-    } catch (authError) {
-      console.log('Auth check failed, but proceeding since JWT is verified at edge level');
-    }
+    // The session is verified with the auth server; unverified token contents are never trusted.
+    const caller = authHeader ? await verifyCaller(req) : null;
+    const userId: string | null = caller?.userId ?? null;
     
     if (!userId) {
       console.log('No user ID found, returning empty results');
       return new Response(JSON.stringify({ narratives: [], alerts: [], error: 'Authentication required' }), {
-        status: 200,
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    }
+    if (!caller!.isOperator && !(await userHasBrand(userId, brand))) {
+      return new Response(JSON.stringify({ narratives: [], alerts: [], error: 'Not authorised for this brand' }), {
+        status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       });
     }

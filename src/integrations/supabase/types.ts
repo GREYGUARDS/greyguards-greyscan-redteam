@@ -1075,11 +1075,16 @@ export type Database = {
         Returns: boolean
       }
       join_exercise_team: {
-        Args: { _session_id: string; _team_name: string; _team_type: string }
+        Args: {
+          _code?: string
+          _session_id: string
+          _team_name: string
+          _team_type: string
+        }
         Returns: string
       }
       list_session_team_slots: {
-        Args: { _session_id: string }
+        Args: { _code?: string; _session_id: string }
         Returns: {
           is_connected: boolean
           team_name: string

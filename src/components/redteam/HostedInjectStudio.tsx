@@ -1,3 +1,4 @@
+import { withVideoUrl } from '@/lib/privateMedia';
 import InjectVideoPlayer from './InjectVideoPlayer';
 import { useEffect, useRef, useState } from 'react';
 import { Video, Newspaper, Globe, MessageCircle, Send, Loader2, RefreshCw, Sparkles, Radio } from 'lucide-react';
@@ -41,6 +42,7 @@ async function invoke(endpoint: string, body: Record<string, unknown>) {
     const details = await error.context?.json?.().catch(() => null);
     throw Object.assign(new Error(details?.error ?? error.message), { accessPaused: details?.accessPaused, status: error.context?.status, retryAfter: details?.retryAfter });
   }
+  if (endpoint === 'hosted-video-inject') await withVideoUrl(data?.job);
   return data;
 }
 

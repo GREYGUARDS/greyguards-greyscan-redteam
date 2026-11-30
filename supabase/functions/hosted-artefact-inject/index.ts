@@ -67,7 +67,7 @@ Deno.serve(async req => {
     if (!['preparing', 'waiting', 'paused', 'active'].includes(session.status)) return reply({ error: 'This session has ended.' }, 409);
     const apiKey = Deno.env.get('LOVABLE_API_KEY');
     if (!apiKey) return reply({ error: 'AI generation is not configured.' }, 401);
-    const { data: paused } = await service.from('exercise_artefact_jobs').select('error_message').eq('access_paused', true).limit(1).maybeSingle();
+    const { data: paused } = await service.from('exercise_artefact_jobs').select('error_message').eq('user_id', auth.user.id).eq('access_paused', true).limit(1).maybeSingle();
     if (paused) return reply({ error: paused.error_message ?? 'AI generation is paused. Restore access and explicitly resume.', accessPaused: true }, 403);
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${apiKey}:${ip}`));

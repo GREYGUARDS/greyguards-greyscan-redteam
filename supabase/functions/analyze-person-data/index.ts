@@ -32,7 +32,6 @@ serve(async (req) => {
     }
     
     const { personId, brandName, personName } = parseResult.data;
-    console.log('Analyzing data for person:', personName);
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -101,7 +100,6 @@ serve(async (req) => {
     const aiData = await aiResponse.json();
     const aiContent = aiData.choices[0]?.message?.content || '{}';
     
-    console.log('AI response:', aiContent);
     
     // Parse the AI response
     let analysis;
@@ -179,7 +177,7 @@ serve(async (req) => {
       }
     }
 
-    console.log(`Analyzed data for ${personName}`);
+    console.log('Person analysis completed');
 
     return new Response(
       JSON.stringify({ 

@@ -61,13 +61,9 @@ Deno.serve(async (req) => {
       return response;
     };
     const present = async (job: any) => {
-      let url: string | null = null;
-      if (job.storage_path) {
-        const { data, error } = await service.storage.from(bucket).createSignedUrl(job.storage_path, 3600);
-        if (error) throw error;
-        url = data.signedUrl;
-      }
-      return { id: job.id, status: job.status, progress: job.progress, script: job.script, speaker: job.speaker, kind: job.video_kind, watermarkApplied: job.watermark_applied, error: job.error_message, accessPaused: job.access_paused, videoUrl: url, sent: Boolean(job.inject_id) };
+      // No bearer links are issued here: the host's browser loads the file with its own
+      // session, so access ends the moment host or administrator rights are removed.
+      return { id: job.id, status: job.status, progress: job.progress, script: job.script, speaker: job.speaker, kind: job.video_kind, watermarkApplied: job.watermark_applied, error: job.error_message, accessPaused: job.access_paused, storagePath: job.storage_path ?? null, sent: Boolean(job.inject_id) };
     };
     if (input.action === 'resume') {
       const { error } = await service.from('exercise_video_jobs').update({ access_paused: false }).eq('user_id', auth.user.id).eq('access_paused', true);
@@ -82,7 +78,7 @@ Deno.serve(async (req) => {
     if (input.action === 'create') {
       if (!['preparing', 'waiting', 'paused', 'active'].includes(session.status)) return reply({ error: 'This session has ended.' }, 409);
       if (input.kind === 'board' && !(likenessApproved && speechApproved)) return reply({ error: 'Save client and board-member approval for synthetic likeness and speech before generating a board deepfake.' }, 403);
-      const { data: paused } = await service.from('exercise_video_jobs').select('error_message').eq('access_paused', true).limit(1).maybeSingle();
+      const { data: paused } = await service.from('exercise_video_jobs').select('error_message').eq('user_id', auth.user.id).eq('access_paused', true).limit(1).maybeSingle();
       if (paused) return reply({ error: paused.error_message ?? 'Video generation is paused. Restore access, then explicitly resume.', accessPaused: true }, 403);
       const since = new Date(Date.now() - 3600000).toISOString();
       const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? req.headers.get('cf-connecting-ip') ?? 'unknown';

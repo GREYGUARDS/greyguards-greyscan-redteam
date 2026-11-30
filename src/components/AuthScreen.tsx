@@ -195,7 +195,7 @@ export default function AuthScreen({ variant }: AuthScreenProps) {
       if (insertError) throw insertError;
 
       void supabase.functions.invoke("notify-admin", {
-        body: { kind: "access_request", requestId, product: variant === "redteam" ? "Red Team" : "GreyScan" },
+        body: { kind: "access_request", requestId, email: email.trim(), product: variant === "redteam" ? "Red Team" : "GreyScan" },
       });
 
       toast({

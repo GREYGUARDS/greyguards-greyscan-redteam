@@ -1,3 +1,4 @@
+import { STAFF_ONLY_AI_NOTE, isAccessDenied } from "@/lib/staffOnlyAi";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -52,6 +53,7 @@ export function RecommendedActions({
         setAiRecommendations(data.recommendations);
       }
     } catch (error: any) {
+      if (isAccessDenied(error)) { setAiRecommendations(STAFF_ONLY_AI_NOTE); return; }
       console.error('Error generating recommendations:', error);
       toast({
         title: "Error",

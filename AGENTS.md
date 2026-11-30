@@ -33,3 +33,7 @@
 - Forward Read is fail-closed until provider and gateway diagnostic payload retention are verified off; its prepared request-only context, fresh room agreement, Blue shutdown and host-private transient suggestions avoid durable discussion storage and unreliable cross-worker caches.
 
 - GreyScan live scanning (/, /admin/*) requires a confirmed @greyguards.com email or a named account holder in OPERATOR_EMAILS via RequireAuth operatorOnly; everyone else is sent to the public /demo, keeping paid sources and AI credits staff-only.
+- Every backend function that spends AI credits or a paid search key verifies the caller's session with the auth server (shared operator-auth helpers); GreyScan analysis needs an operator or assigned brand, Red Team assessment needs a signed-in account or a seated guest, so a "Bearer" string alone never unlocks paid calls.
+- Caller-supplied text reaches AI models only inside a delimited EXERCISE DATA block in the user message; system prompts hold fixed instructions so participant text cannot override them.
+- Exercise response results and Blue team scores are set by database triggers (and the assessment function for written responses), never trusted from the browser; joining or listing a session's seats needs its join code unless the caller hosts it or is already seated.
+- Host studio media is downloaded with the host's own session via src/lib/privateMedia.ts; backend functions return storage paths, not service-signed links, so access ends when rights are removed.

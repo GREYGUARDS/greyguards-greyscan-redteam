@@ -1,3 +1,4 @@
+import { STAFF_ONLY_AI_NOTE, isAccessDenied } from "@/lib/staffOnlyAi";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileText, RefreshCw, Copy } from "lucide-react";
@@ -43,6 +44,7 @@ export function CounterNarrativeStatement({
         setStatement(data.statement);
       }
     } catch (error: any) {
+      if (isAccessDenied(error)) { setStatement(STAFF_ONLY_AI_NOTE); return; }
       console.error('Error generating statement:', error);
       toast({
         title: "Error",

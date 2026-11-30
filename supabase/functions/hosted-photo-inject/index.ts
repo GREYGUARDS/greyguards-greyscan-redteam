@@ -33,7 +33,8 @@ Deno.serve(async req => {
       if (error) throw error;
       return reply({ approved: input.approved, recordedAt });
     }
-    const present = async (job: any) => ({ ...job, imageUrl: job.storage_path ? (await service.storage.from('exercise-photos').createSignedUrl(job.storage_path, 900)).data?.signedUrl : null });
+    // No bearer links are issued here: the host's browser loads the photo with its own session.
+    const present = async (job: any) => ({ ...job });
     if (input.action === 'resume') {
       await service.from('exercise_photo_jobs').update({ access_paused: false }).eq('user_id', auth.user.id);
       return reply({ resumed: true });

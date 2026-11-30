@@ -197,6 +197,13 @@
       "when": 1795570852225,
       "tag": "0027_forward_read_privacy_hold",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796063515521,
+      "tag": "0028_harden_joins_scores_and_admin_check",
+      "breakpoints": true
     }
   ]
 }

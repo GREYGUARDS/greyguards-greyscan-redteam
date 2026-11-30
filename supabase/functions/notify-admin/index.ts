@@ -7,7 +7,7 @@ const cors = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 const schema = z.union([
-  z.object({ kind: z.literal('access_request'), requestId: z.string().uuid(), product: z.enum(['GreyScan', 'Red Team']) }),
+  z.object({ kind: z.literal('access_request'), requestId: z.string().uuid(), email: z.string().email().max(255), product: z.enum(['GreyScan', 'Red Team']) }),
   z.object({ kind: z.literal('signup'), email: z.string().email().max(255), product: z.enum(['GreyScan', 'Red Team']) }),
 ])
 const FRESH_MS = 15 * 60 * 1000
@@ -24,7 +24,8 @@ Deno.serve(async (req) => {
 
     if (input.kind === 'access_request') {
       const { data: r } = await admin.from('platform_access_requests').select('*').eq('id', input.requestId).maybeSingle()
-      if (!r || Date.now() - new Date(r.created_at).getTime() > FRESH_MS) return reply({ ok: true })
+      // The caller must prove the request is theirs by matching the email it was submitted with.
+      if (!r || r.email.trim().toLowerCase() !== input.email.trim().toLowerCase() || Date.now() - new Date(r.created_at).getTime() > FRESH_MS) return reply({ ok: true })
       await sendTemplateEmail('admin-notification', 'info@greyguards.com', {
         idempotencyKey: `admin-notification-request-${r.id}`,
         replyTo: r.email,
