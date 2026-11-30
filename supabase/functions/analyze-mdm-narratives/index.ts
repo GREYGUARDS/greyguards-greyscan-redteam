@@ -66,17 +66,6 @@ serve(async (req) => {
       console.log('Auth check failed, but proceeding since JWT is verified at edge level');
     }
     
-    // If we couldn't get user ID, try to extract from JWT
-    if (!userId && authHeader) {
-      try {
-        const token = authHeader.replace('Bearer ', '');
-        const payload = JSON.parse(atob(token.split('.')[1]));
-        userId = payload.sub;
-      } catch {
-        console.log('Could not extract user ID from token');
-      }
-    }
-    
     if (!userId) {
       console.log('No user ID found, returning empty results');
       return new Response(JSON.stringify({ narratives: [], alerts: [], error: 'Authentication required' }), {

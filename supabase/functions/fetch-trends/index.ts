@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { verifyCaller, userHasBrand } from "../_shared/operator-auth.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -31,7 +32,8 @@ serve(async (req) => {
 
   // Require authentication (anonymous/guest sessions count as authenticated)
   const authHeader = req.headers.get("Authorization");
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+  const caller = authHeader ? await verifyCaller(req) : null;
+  if (!caller) {
     return new Response(
       JSON.stringify({ error: "Authentication required" }),
       { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -41,6 +43,11 @@ serve(async (req) => {
   try {
     const { brand: rawBrand } = await req.json();
     const brand = validateBrand(rawBrand);
+    if (!caller.isOperator && !(await userHasBrand(caller.userId, brand))) {
+      return new Response(JSON.stringify({ error: "Not authorised for this brand" }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const apiKey = Deno.env.get('SERPAPI_API_KEY');
     

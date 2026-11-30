@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { researchPrompt, type CompanyResearch } from "../_shared/company-research.ts";
+import { verifyCaller } from "../_shared/operator-auth.ts";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 const corsHeaders = {
@@ -56,16 +57,23 @@ serve(async (req) => {
 
   // Require authentication (anonymous/guest sessions count as authenticated)
   const authHeader = req.headers.get("Authorization");
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+  const caller = authHeader ? await verifyCaller(req) : null;
+  if (!caller) {
     return new Response(
       JSON.stringify({ error: "Authentication required" }),
       { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
+  if (!caller.isOperator) {
+    return new Response(
+      JSON.stringify({ error: "Not authorised" }),
+      { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
+  }
 
   // Rate limiting check
   const clientIp = getClientIp(req);
-  const rateLimit = checkRateLimit(clientIp);
+  const rateLimit = checkRateLimit(caller.userId);
   
   if (!rateLimit.allowed) {
     console.warn("Rate limit exceeded:", { clientIp, timestamp: new Date().toISOString() });

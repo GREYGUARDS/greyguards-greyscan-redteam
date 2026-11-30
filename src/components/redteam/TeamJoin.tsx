@@ -165,7 +165,7 @@ const TeamJoin = ({ onJoinSession, onBack, allowAllTeams = false }: TeamJoinProp
                     onChange={(e) => setSessionCode(e.target.value.toUpperCase())}
                     placeholder="e.g., ABC123"
                     className="text-center text-2xl font-mono uppercase tracking-widest h-16 border-2"
-                    maxLength={8}
+                    maxLength={12}
                   />
                 </div>
 

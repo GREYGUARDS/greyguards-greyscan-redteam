@@ -314,7 +314,9 @@ const ConsultantDashboard = ({ config, onBack, onScenarioGenerated, currentScena
 
   // Generate session code
   const generateSessionCode = () => {
-    return Math.random().toString(36).substring(2, 8).toUpperCase();
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const bytes = crypto.getRandomValues(new Uint8Array(10));
+    return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
   };
 
   // Create database session on mount
