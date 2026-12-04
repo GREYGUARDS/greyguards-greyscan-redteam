@@ -16,8 +16,8 @@ import chloeFilm from '@/assets/character-intros/chloe-introduction.mp4.asset.js
 import chloePoster from '@/assets/character-intros/chloe-poster.jpg.asset.json';
 import truthSeekerFilm from '@/assets/character-intros/truth-seeker-showcase.mp4.asset.json';
 import truthSeekerPoster from '@/assets/character-intros/truth-seeker-showcase-poster.jpg.asset.json';
-import truthSeekerRetakeFilm from '@/assets/character-intros/truth-seeker-showcase-v2.mp4.asset.json';
-import truthSeekerRetakePoster from '@/assets/character-intros/truth-seeker-showcase-v2-poster.jpg.asset.json';
+import truthSeekerLinkedInFilm from '@/assets/character-intros/truth-seeker-linkedin-showcase.mp4.asset.json';
+import truthSeekerLinkedInPoster from '@/assets/character-intros/truth-seeker-linkedin-showcase-poster.jpg.asset.json';
 
 export interface CharacterIntro {
   variant?: string;
@@ -48,8 +48,8 @@ export const CHARACTER_INTROS: CharacterIntro[] = [
     summary: 'Leah says she is not sponsored and wants brands to show what is really in the products people put in their bodies.' },
   { characterId: 'gg16', name: 'Chloe Evans', handle: '@chloetravels_GG16', url: chloeFilm.url, poster: chloePoster.url,
     summary: 'Chloe promises honest budget-travel reports on delays, refunds and declined cards, and to call out any company that lets her down.' },
-  { characterId: 'gg01', variant: 'showcase', title: 'LinkedIn showcase', name: 'The Truth Seeker', handle: '@ExposedUK_GG01', url: truthSeekerFilm.url, poster: truthSeekerPoster.url,
+  { characterId: 'gg01', variant: 'showcase', title: 'LinkedIn showcase · Clean, no overlays', name: 'The Truth Seeker', handle: '@ExposedUK_GG01', url: truthSeekerFilm.url, poster: truthSeekerPoster.url,
     summary: 'The Truth Seeker furiously claims companies sell things to customers to make money, then adds aliens to the conspiracy.' },
-  { characterId: 'gg01', variant: 'showcase-v2', title: 'LinkedIn showcase · Take 2', name: 'The Truth Seeker', handle: '@ExposedUK_GG01', url: truthSeekerRetakeFilm.url, poster: truthSeekerRetakePoster.url,
-    summary: 'The Truth Seeker calls ordinary sales and profits a conspiracy, urges people to wake up, then blames aliens.' },
+  { characterId: 'gg01', variant: 'showcase-linkedin', title: 'Truth Seeker - LinkedIn showcase', name: 'The Truth Seeker', handle: '@ExposedUK_GG01', url: truthSeekerLinkedInFilm.url, poster: truthSeekerLinkedInPoster.url,
+    summary: 'The Truth Seeker tells 1.2 million followers that companies selling things for money is a conspiracy, then blames aliens.' },
 ];

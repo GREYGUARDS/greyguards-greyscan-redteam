@@ -68,3 +68,6 @@
 - [x] Create new character option
 
 - [x] Import the supplied 30-character library into the sandbox with profiles, reference photos, search and content-draft selection; 54 PDF images plus existing core film stills, 3 retained newsreaders. Phone/desktop presentation and selection checked; current account is participant-only, so authorised host session generation not exercised. Reference photos are review aids, not generator conditioning.
+
+- [x] Truth Seeker LinkedIn showcase: studio take with burned-in likes, comments, shares, captions and simulation watermark added to his sandbox page; Take 2 (bare room) removed
+- [ ] Truth Seeker trimmed-script retake (Option A, expressive pauses, same studio, slightly brighter) — film render needs spending approval from Project Build on the web; about 9 credits for 10 seconds, then reuse the overlay layer
