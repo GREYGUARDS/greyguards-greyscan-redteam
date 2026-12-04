@@ -28,3 +28,9 @@ test('library introductions can be filtered independently of demo and saved medi
   }));
   expect(filterCatalogue(entries, { search: '', brand: 'all', channel: 'all', phase: 'all', origin: 'library' }).map(e => e.id)).toEqual(['2']);
 });
+test('the Truth Seeker’s showcase is keyed to his stable code and is a variant, so his lead still stays', () => {
+  const profile = profiles.find(p => p.code === 'GG01');
+  const films = CHARACTER_INTROS.filter(c => c.characterId === profile?.code.toLowerCase());
+  expect(films.map(c => c.variant)).toEqual(['showcase']);
+  expect(films[0].url).toContain('truth-seeker-showcase.mp4');
+});

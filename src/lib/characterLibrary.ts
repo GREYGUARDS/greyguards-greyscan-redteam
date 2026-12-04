@@ -30,13 +30,15 @@ const coreIds = ['truth-seeker', 'worried-mum', 'firefighter', 'young-renter'];
 export const CAST: CastMember[] = [...profiles.map(profile => {
   const id = coreIds[profile.page - 1] ?? profile.code.toLowerCase();
   const existing = EXISTING_CAST.find(c => c.id === id);
-  const intro = CHARACTER_INTROS.find(c => c.characterId === id);
+  const intros = CHARACTER_INTROS.filter(c => c.characterId === profile.code.toLowerCase());
+  // Only a main introduction replaces the lead still; variants such as showcases sit alongside it.
+  const intro = intros.find(c => !c.variant);
   return {
     id, code: profile.code, name: profile.name, handle: profile.handle, group: profile.group,
     kind: (profile.page === 1 || (profile.page >= 5 && profile.page <= 20) ? 'Content creator' : 'Member of the public') as CastKind,
     voice: profile.fields['VOICE AND LOOK'], description: profile.fields['DEFAULT STANCE'], roles: profile.roles,
     positiveWhen: profile.fields['TURNS POSITIVE WHEN'], bestFit: profile.fields['BEST FIT'], typicalLines: profile.fields['TYPICAL LINES'],
-    usedIn: intro ? [...(existing?.usedIn ?? []), 'Sandbox introduction'] : existing?.usedIn ?? [],
+    usedIn: intros.length ? [...(existing?.usedIn ?? []), 'Sandbox introduction'] : existing?.usedIn ?? [],
     stills: [...(intro ? [{ label: 'Introduction', url: intro.poster }] : []), ...profile.stills.map(s => ({ label: s.label, url: Object.entries(references).find(([key]) => key.endsWith(`/${s.asset}`))?.[1].url ?? '' })).filter(s => s.url), ...(existing?.stills ?? [])],
   };
 }), ...EXISTING_CAST.filter(c => c.kind === 'Newsreader')];

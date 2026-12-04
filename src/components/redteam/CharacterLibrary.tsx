@@ -46,7 +46,7 @@ export default function CharacterLibrary({ onCreate }: { onCreate?: (draft: Char
   if (adding) return <NewCharacter onCancel={() => setAdding(false)} onSave={c => { setCustom(x => [...x, c]); setAdding(false); setId(c.id); }} />;
   if (person) {
     const reference = chosen ?? person.stills[0]?.url;
-    const intros = CHARACTER_INTROS.filter(c => c.characterId === person.id);
+    const intros = CHARACTER_INTROS.filter(c => c.characterId === (person.code?.toLowerCase() ?? person.id));
     const create = (kind: CharacterDraft['kind']) => onCreate?.({ name: person.name, voice: person.voice, handle: person.handle, referenceUrl: reference, kind });
     return <div className="space-y-5 pb-3">
       <Button variant="ghost" size="sm" onClick={() => { setId(null); setChosen(null); }}><ChevronLeft className="mr-1 h-4 w-4" />All characters</Button>

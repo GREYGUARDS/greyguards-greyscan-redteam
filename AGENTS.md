@@ -1,6 +1,6 @@
 # Architecture rules
 
-- Reusable character introductions live in a separate static library catalogue and character-page previews, never canonical demo timelines; optional variant keys distinguish multiple clips per stable cast ID without replacing existing introductions.
+- Reusable character introductions live in a separate static library catalogue and character-page previews, never canonical demo timelines; optional variant keys distinguish multiple clips per stable cast ID without replacing existing introductions; pages match films by the stable cast code (GG01…), not page slugs, and only a non-variant intro replaces the lead still.
 
 - Sandbox character profiles merge the supplied stable cast IDs with existing film stills and newsreaders; selection prefills a host-reviewed unsent studio draft without triggering generation, and reference photos remain review aids until the generator supports image conditioning.
 
