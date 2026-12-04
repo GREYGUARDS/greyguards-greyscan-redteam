@@ -1,9 +1,9 @@
 # Current work
 
-- [x] Truth Seeker GG01 Option A retake: twelve-second film generated with the Northern radio voice reference, expressive moving pauses and brighter, rougher room; separate Take 2 sandbox variant preserves the original. Frames and transcript checked; accent and lip sync need listening review.
+- [x] Truth Seeker GG01 Option A retake: twelve-second film generated with the Northern radio voice reference, expressive moving pauses and brighter, rougher room; later removed from the sandbox at the user's request; the first take is the one in use.
 - [x] Sample TalkUK radio debate on global warming: seventy-second recording with Geoff, Erin, Freya and the Truth Seeker in four voice profiles; reusable sandbox entry and timed transcript added. Full-mix transcription, phone/laptop playback and seeking passed; accents and naturalness still need the user's listening review.
 - [x] Truth Seeker GG01 LinkedIn showcase: furious ten-second rant with his radio voice sample, tinfoil-hat jump cut, added to his sandbox page; transcript matched, accent not independently listened to.
-- [ ] Malik Johnson GG06 introduction video (next persona, awaiting the user's daily request).
+- [ ] Malik Johnson GG06 introduction video (next persona; only when the user explicitly asks, with cost stated first).
 
 - [x] Create a separate late-night Erin student-flat introduction in lounge shorts: two matched ten-second clips joined, full transcript checked, phone/laptop playback and both character-page introductions verified; existing sofa clip unchanged. South Wales accent requested, accent/lip sync need listening review.
 
@@ -63,7 +63,7 @@
 - [x] Red/Blue console redesign (brief): Blue defender colour, B1 newsroom feed, R1 strike composer + Red visual requests queue, R3 arsenal / R5 fire control, B2 phone-first + PWA
 - [x] TrustInsure firefighter positive evening follow-up video (inject 9)
 - [x] PigeeBank positive pub follow-up video (inject 9)
-- [ ] Pharmacore relieved-mum retake for inject 9 (awaiting go-ahead)
+- [ ] Pharmacore relieved-mum retake for inject 9 (only on the user's explicit go-ahead, with cost stated first)
 - [x] Characters section in sandbox
 - [x] Create new character option
 
