@@ -17,6 +17,7 @@ import CharacterLibrary from './CharacterLibrary';
 import SandboxVideoDownload from './SandboxVideoDownload';
 import type { CharacterDraft } from '@/lib/characterDraft';
 import { CHARACTER_INTROS } from '@/lib/characterIntros';
+import { LIBRARY_RADIO_PHONE_INS } from '@/lib/libraryRadioPhoneIns';
 import CharacterIntroPreview from './CharacterIntroPreview';
 
 function channelFor(source: string, fallback: string): string {
@@ -43,6 +44,12 @@ const introductions: CatalogueEntry[] = CHARACTER_INTROS.map(intro => ({
   id: `library:${intro.characterId}:${intro.variant ?? 'intro'}`, brand: intro.name, session: 'Character library', origin: 'library',
   intro, content: intro.summary, source: intro.handle, offset: 0,
   channel: 'TikTok', phase: 'Introduction', status: intro.title ?? 'Introduction',
+}));
+
+const radioPhoneIns: CatalogueEntry[] = LIBRARY_RADIO_PHONE_INS.map(inject => ({
+  id: `library:radio:${inject.id}`, brand: 'TalkUK cast', session: 'Character library', origin: 'library',
+  inject, content: inject.content, source: inject.source, offset: 0,
+  channel: 'Radio phone-in', phase: 'Reusable', status: 'Climate debate',
 }));
 
 function Filter({ label, value, onChange, options }: { label: string; value: string; onChange: (value: string) => void; options: string[] }) {
@@ -119,7 +126,7 @@ export default function MasterInjectSandbox({ refreshKey = 0 }: { refreshKey?: n
     return () => { cancelled = true; };
   }, [open, refreshKey, reload]);
 
-  const all = useMemo(() => [...demos, ...introductions, ...entries], [entries]);
+  const all = useMemo(() => [...demos, ...introductions, ...radioPhoneIns, ...entries], [entries]);
   const filtered = useMemo(() => filterCatalogue(all, filters), [all, filters]);
   const selected = filtered.find(entry => entry.id === selectedId);
   const index = selected ? filtered.indexOf(selected) : -1;
@@ -127,13 +134,13 @@ export default function MasterInjectSandbox({ refreshKey = 0 }: { refreshKey?: n
   const choices = (key: 'brand' | 'channel' | 'phase') => [...new Set(all.map(entry => entry[key]))].sort((a, b) => key === 'phase' ? ((PHASE_ORDER.indexOf(a) + 1 || 99) - (PHASE_ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b) : a.localeCompare(b));
   const change = (key: keyof typeof filters, value: string) => setFilters(prev => ({ ...prev, [key]: value }));
   const company = selected?.companyId ? getSimulationCompany(selected.companyId) : undefined;
-  const filterControls = <><Filter label="Company" value={filters.brand} onChange={v => change('brand', v)} options={choices('brand')} /><Filter label="Channel" value={filters.channel} onChange={v => change('channel', v)} options={choices('channel')} /><Filter label="Phase" value={filters.phase} onChange={v => change('phase', v)} options={choices('phase')} /><div className="min-w-0 space-y-1"><span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Source</span><Select value={filters.origin} onValueChange={v => change('origin', v)}><SelectTrigger aria-label="Source" className={filters.origin !== 'all' ? 'border-primary' : ''}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All</SelectItem><SelectItem value="demo">Demo scripts</SelectItem><SelectItem value="saved">Saved sessions</SelectItem><SelectItem value="library">Character introductions</SelectItem></SelectContent></Select></div></>;
+  const filterControls = <><Filter label="Company" value={filters.brand} onChange={v => change('brand', v)} options={choices('brand')} /><Filter label="Channel" value={filters.channel} onChange={v => change('channel', v)} options={choices('channel')} /><Filter label="Phase" value={filters.phase} onChange={v => change('phase', v)} options={choices('phase')} /><div className="min-w-0 space-y-1"><span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Source</span><Select value={filters.origin} onValueChange={v => change('origin', v)}><SelectTrigger aria-label="Source" className={filters.origin !== 'all' ? 'border-primary' : ''}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All</SelectItem><SelectItem value="demo">Demo scripts</SelectItem><SelectItem value="saved">Saved sessions</SelectItem><SelectItem value="library">Reusable library</SelectItem></SelectContent></Select></div></>;
 
   return <>
     <Button variant="outline" onClick={() => setOpen(true)}><Library className="mr-2 h-4 w-4" />Master Inject Sandbox</Button>
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="flex h-[90dvh] w-[calc(100%-1rem)] max-w-6xl flex-col gap-4 overflow-hidden p-4 sm:p-6">
-        <DialogHeader className={`pr-6 ${selected || creating ? 'sr-only' : ''}`}><DialogTitle className="font-display text-2xl">Master Inject Sandbox</DialogTitle><div className="flex flex-wrap gap-2 pt-2"><Badge variant="outline">Internal · Browse & create</Badge><Badge variant="secondary">{demos.length} demo · {introductions.length} introductions · {entries.length} saved</Badge></div></DialogHeader>
+        <DialogHeader className={`pr-6 ${selected || creating ? 'sr-only' : ''}`}><DialogTitle className="font-display text-2xl">Master Inject Sandbox</DialogTitle><div className="flex flex-wrap gap-2 pt-2"><Badge variant="outline">Internal · Browse & create</Badge><Badge variant="secondary">{demos.length} demo · {introductions.length + radioPhoneIns.length} library · {entries.length} saved</Badge></div></DialogHeader>
         {!selected && !creating && !cast && <><div className="flex gap-2"><Input aria-label="Search inject catalogue" placeholder="Search company, session or content…" value={filters.search} onChange={e => change('search', e.target.value)} /><Button variant="outline" size="icon" aria-label="Refresh inject catalogue" disabled={loading} onClick={() => setReload(v => v + 1)}><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /></Button></div>
         <details className="group sm:hidden"><summary className="cursor-pointer list-none text-xs font-semibold text-muted-foreground">Filters ▾</summary><div className="mt-2 grid grid-cols-2 gap-2">{filterControls}</div></details>
         <div className="hidden grid-cols-2 gap-2 sm:grid lg:grid-cols-4">{filterControls}</div>
@@ -148,7 +155,7 @@ export default function MasterInjectSandbox({ refreshKey = 0 }: { refreshKey?: n
             <div className={`mx-auto w-full min-w-0 ${phone ? 'max-w-[375px]' : 'max-w-3xl'}`} key={selected.id}>
               {selected.intro ? <CharacterIntroPreview intro={selected.intro} /> : selected.inject ? <InjectVisual inject={selected.inject} company={company} /> : selected.saved && <><p className="whitespace-pre-wrap break-words text-sm">{selected.content}</p><HostedInjectMedia storagePath={selected.saved.video_storage_path} artefact={selected.saved.artefact} /></>}
             </div>
-            {!selected.intro && <section className="space-y-2 border-t border-border pt-4"><h3 className="text-sm font-semibold">Response matrix</h3>{selected.inject?.responseOptions?.length ? <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="border-b border-border text-muted-foreground"><th className="p-2">Action</th><th className="p-2">Effectiveness</th><th className="p-2">Risk</th><th className="p-2">Time</th></tr></thead><tbody>{selected.inject.responseOptions.map(option => <tr key={option.id} className="border-b border-border"><td className="min-w-40 p-2"><p className="font-medium">{option.label}</p><p className="mt-1 text-muted-foreground">{option.description}</p></td><td className="p-2">{option.effectiveness}%</td><td className="p-2">{option.riskLevel}</td><td className="p-2">{option.timeToExecute}s</td></tr>)}</tbody></table><p className="mt-2 text-xs text-muted-foreground">Scripted training scores · host view only</p></div> : <p className="text-xs text-muted-foreground">Participant-written responses · no preset response matrix</p>}</section>}
+            {!selected.intro && selected.origin !== 'library' && <section className="space-y-2 border-t border-border pt-4"><h3 className="text-sm font-semibold">Response matrix</h3>{selected.inject?.responseOptions?.length ? <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="border-b border-border text-muted-foreground"><th className="p-2">Action</th><th className="p-2">Effectiveness</th><th className="p-2">Risk</th><th className="p-2">Time</th></tr></thead><tbody>{selected.inject.responseOptions.map(option => <tr key={option.id} className="border-b border-border"><td className="min-w-40 p-2"><p className="font-medium">{option.label}</p><p className="mt-1 text-muted-foreground">{option.description}</p></td><td className="p-2">{option.effectiveness}%</td><td className="p-2">{option.riskLevel}</td><td className="p-2">{option.timeToExecute}s</td></tr>)}</tbody></table><p className="mt-2 text-xs text-muted-foreground">Scripted training scores · host view only</p></div> : <p className="text-xs text-muted-foreground">Participant-written responses · no preset response matrix</p>}</section>}
           </div> : <>
             <p className="mb-3 text-xs text-muted-foreground">{filtered.length} injects</p>
             {filtered.length === 0 ? <p className="py-8 text-center text-sm text-muted-foreground">No matching injects.</p> : <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-4">{filtered.map(entry => {

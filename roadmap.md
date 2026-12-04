@@ -1,6 +1,6 @@
 # Current work
 
-- [ ] Sample TalkUK radio debate on global warming (about one minute): Erin (soft Welsh), Freya (slightly husky posh Surrey) and the Truth Seeker, minimal host; girls laugh and debunk, he gets frustrated. Script written; recording blocked because this session cannot show the media spending approval, needs the web version of Lovable.
+- [x] Sample TalkUK radio debate on global warming: seventy-second recording with Geoff, Erin, Freya and the Truth Seeker in four voice profiles; reusable sandbox entry and timed transcript added. Full-mix transcription, phone/laptop playback and seeking passed; accents and naturalness still need the user's listening review.
 - [ ] Two more persona introduction videos (agent's choice, proposed Truth Seeker GG01 and Malik Johnson GG06), after the radio sample; user will ask for a couple more each day.
 
 - [x] Create a separate late-night Erin student-flat introduction in lounge shorts: two matched ten-second clips joined, full transcript checked, phone/laptop playback and both character-page introductions verified; existing sofa clip unchanged. South Wales accent requested, accent/lip sync need listening review.
