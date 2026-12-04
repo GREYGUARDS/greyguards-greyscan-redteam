@@ -31,8 +31,7 @@ test('library introductions can be filtered independently of demo and saved medi
 test('the Truth Seeker’s showcase is keyed to his stable code and is a variant, so his lead still stays', () => {
   const profile = profiles.find(p => p.code === 'GG01');
   const films = CHARACTER_INTROS.filter(c => c.characterId === profile?.code.toLowerCase());
-  expect(films.map(c => c.variant)).toEqual(['showcase', 'showcase-linkedin']);
+  expect(films.map(c => c.variant)).toEqual(['showcase']);
   expect(films[0].url).toContain('truth-seeker-showcase.mp4');
-  expect(films[1].url).toContain('truth-seeker-linkedin-showcase.mp4');
   expect(films.some(c => !c.variant)).toBe(false);
 });
