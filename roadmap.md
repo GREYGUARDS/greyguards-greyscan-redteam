@@ -1,5 +1,6 @@
 # Current work
 
+- [ ] Truth Seeker GG01 Option A retake: expressive moving pauses, same Northern radio voice reference, brighter and less polished room; 12-second render refused before generation because approximately 11.1 credits are required. Existing showcase unchanged.
 - [x] Sample TalkUK radio debate on global warming: seventy-second recording with Geoff, Erin, Freya and the Truth Seeker in four voice profiles; reusable sandbox entry and timed transcript added. Full-mix transcription, phone/laptop playback and seeking passed; accents and naturalness still need the user's listening review.
 - [x] Truth Seeker GG01 LinkedIn showcase: furious ten-second rant with his radio voice sample, tinfoil-hat jump cut, added to his sandbox page; transcript matched, accent not independently listened to.
 - [ ] Malik Johnson GG06 introduction video (next persona, awaiting the user's daily request).
