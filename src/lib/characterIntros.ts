@@ -14,6 +14,8 @@ import leahFilm from '@/assets/character-intros/leah-introduction.mp4.asset.json
 import leahPoster from '@/assets/character-intros/leah-poster.jpg.asset.json';
 import chloeFilm from '@/assets/character-intros/chloe-introduction.mp4.asset.json';
 import chloePoster from '@/assets/character-intros/chloe-poster.jpg.asset.json';
+import truthSeekerFilm from '@/assets/character-intros/truth-seeker-showcase.mp4.asset.json';
+import truthSeekerPoster from '@/assets/character-intros/truth-seeker-showcase-poster.jpg.asset.json';
 
 export interface CharacterIntro {
   variant?: string;
@@ -44,4 +46,6 @@ export const CHARACTER_INTROS: CharacterIntro[] = [
     summary: 'Leah says she is not sponsored and wants brands to show what is really in the products people put in their bodies.' },
   { characterId: 'gg16', name: 'Chloe Evans', handle: '@chloetravels_GG16', url: chloeFilm.url, poster: chloePoster.url,
     summary: 'Chloe promises honest budget-travel reports on delays, refunds and declined cards, and to call out any company that lets her down.' },
+  { characterId: 'gg01', variant: 'showcase', title: 'LinkedIn showcase', name: 'The Truth Seeker', handle: '@ExposedUK_GG01', url: truthSeekerFilm.url, poster: truthSeekerPoster.url,
+    summary: 'The Truth Seeker furiously claims companies sell things to customers to make money, then adds aliens to the conspiracy.' },
 ];

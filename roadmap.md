@@ -1,7 +1,8 @@
 # Current work
 
 - [x] Sample TalkUK radio debate on global warming: seventy-second recording with Geoff, Erin, Freya and the Truth Seeker in four voice profiles; reusable sandbox entry and timed transcript added. Full-mix transcription, phone/laptop playback and seeking passed; accents and naturalness still need the user's listening review.
-- [ ] Two more persona introduction videos (agent's choice, proposed Truth Seeker GG01 and Malik Johnson GG06), after the radio sample; user will ask for a couple more each day.
+- [x] Truth Seeker GG01 LinkedIn showcase: furious ten-second rant with his radio voice sample, tinfoil-hat jump cut, added to his sandbox page; transcript matched, accent not independently listened to.
+- [ ] Malik Johnson GG06 introduction video (next persona, awaiting the user's daily request).
 
 - [x] Create a separate late-night Erin student-flat introduction in lounge shorts: two matched ten-second clips joined, full transcript checked, phone/laptop playback and both character-page introductions verified; existing sofa clip unchanged. South Wales accent requested, accent/lip sync need listening review.
 
