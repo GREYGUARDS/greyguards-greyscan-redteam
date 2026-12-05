@@ -1,5 +1,7 @@
 # Current work
 
+- [x] Restore the first Truth Seeker showcase with its existing engagement overlays and watermark; add downloads to all recorded radio injects without generating media. Signed-in downloads of all four recordings, MP3 validation, phone film overlay check and nine focused tests passed.
+
 - [x] Truth Seeker GG01 Option A retake: twelve-second film generated with the Northern radio voice reference, expressive moving pauses and brighter, rougher room; later removed from the sandbox at the user's request; the first take is the one in use.
 - [x] Sample TalkUK radio debate on global warming: seventy-second recording with Geoff, Erin, Freya and the Truth Seeker in four voice profiles; reusable sandbox entry and timed transcript added. Full-mix transcription, phone/laptop playback and seeking passed; accents and naturalness still need the user's listening review.
 - [x] Truth Seeker GG01 LinkedIn showcase: furious ten-second rant with his radio voice sample, tinfoil-hat jump cut, added to his sandbox page; transcript matched, accent not independently listened to.
@@ -69,4 +71,4 @@
 
 - [x] Import the supplied 30-character library into the sandbox with profiles, reference photos, search and content-draft selection; 54 PDF images plus existing core film stills, 3 retained newsreaders. Phone/desktop presentation and selection checked; current account is participant-only, so authorised host session generation not exercised. Reference photos are review aids, not generator conditioning.
 
-- [x] Truth Seeker LinkedIn showcase: the first take is the only version in his sandbox page; overlaid version and retakes dropped at the user's request (no further credit spend)
+- [x] Truth Seeker LinkedIn showcase: the first take remains the only version in his sandbox page, now using its existing overlaid export at the user's request; no retakes or further media credit spend.

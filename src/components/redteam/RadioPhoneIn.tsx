@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Phone, Play, Radio } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import RadioDownload from './RadioDownload';
 
 export interface RadioCaller { name: string; location?: string; text: string }
 /** One spoken line in a recorded phone-in; who = -1 presenter, otherwise caller index. */
@@ -47,11 +48,11 @@ export default function RadioPhoneIn({ data = {} }: { data?: RadioPhoneInData })
   const [length, setLength] = useState(0);
   const audioRef = useRef<HTMLAudioElement>(null);
   const cancelled = useRef(false);
-  const recorded = Boolean(audioUrl && script?.length);
+  const recorded = Boolean(audioUrl);
   const supported = recorded || (typeof window !== 'undefined' && 'speechSynthesis' in window);
   useEffect(() => () => { cancelled.current = true; if (!recorded && typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel(); }, [recorded]);
 
-  const activeLine = recorded && playing ? script!.reduce((a, l, i) => (l.start ?? 0) <= time ? i : a, -1) : -1;
+  const activeLine = recorded && playing ? (script ?? []).reduce((a, l, i) => (l.start ?? 0) <= time ? i : a, -1) : -1;
 
   const stop = () => {
     if (recorded) { audioRef.current?.pause(); setPlaying(false); return; }
@@ -106,12 +107,13 @@ export default function RadioPhoneIn({ data = {} }: { data?: RadioPhoneInData })
           onChange={e => { if (audioRef.current) audioRef.current.currentTime = Number(e.target.value); }} className="h-1 flex-1 accent-crimson" />
         <span>{fmt(length)}</span>
       </div>}
+      {audioUrl && <RadioDownload url={audioUrl} title={`${station}-${show}`} />}
     </div>
     <div className="max-h-80 space-y-2 overflow-y-auto border-t border-border p-3">
-      {recorded ? script!.map((l, i) => <button key={i} type="button" onClick={() => seekTo(l.start ?? 0)} className={`w-full rounded-md border p-2 text-left text-sm ${activeLine === i ? 'border-crimson' : 'border-border'}`}>
+      {recorded ? (script ?? []).map((l, i) => <Button variant="ghost" key={i} type="button" onClick={() => seekTo(l.start ?? 0)} className={`block h-auto w-full whitespace-normal rounded-md border p-2 text-left text-sm ${activeLine === i ? 'border-crimson' : 'border-border'}`}>
         <p className={`mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider ${l.who === -1 ? 'text-muted-foreground' : 'text-crimson'}`}>{l.who !== -1 && <Phone className="h-3 w-3" />}{who(l.who)}</p>
         <p className="break-words">{l.who === -1 ? l.text : `“${l.text}”`}</p>
-      </button>) : <>
+      </Button>) : <>
         {intro && <button type="button" onClick={() => play(-1)} className={`w-full rounded-md border p-2 text-left text-sm ${speaking === -1 ? 'border-crimson' : 'border-border'}`}><p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{who(-1)}</p><p className="break-words">{intro}</p></button>}
         {callers.map((c, i) => <button key={i} type="button" onClick={() => play(i)} className={`w-full rounded-md border p-2 text-left text-sm ${speaking === i ? 'border-crimson' : 'border-border'}`}>
           <p className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-crimson"><Phone className="h-3 w-3" />{who(i)}</p>
