@@ -1,7 +1,7 @@
 # Current work
 
 - [x] Restore likes, comments and shares on the clean first Truth Seeker showcase without repeated Red Team text, using existing footage only; phone/laptop playback and download checked, six tests passed, no generation credits spent.
-- [ ] Supply a separate short Truth Seeker tinfoil-hat application cutaway for editing — the first film only has a jump cut; awaiting approval of approximately 1–2 credits for one three-second silent shot, with likeness not guaranteed.
+- [x] Supply a separate short Truth Seeker tinfoil-hat application cutaway for editing — one approved three-second 720p clip generated using original opening/ending frames; movement sequence checked, audio removed, standalone download supplied, main showcase unchanged.
 
 - [x] Switch Truth Seeker’s sandbox showcase to the existing clean first take and poster, without repeated Red Team watermarks or new generation.
 
