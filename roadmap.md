@@ -1,5 +1,7 @@
 # Current work
 
+- [x] Put the single red exercise disclaimer bar, circular like/comment/share buttons and handle on both the ten-second Truth Seeker showcase and the three-second tinfoil-hat cutaway, with no repeated diagonal watermark; existing footage only, no generation credits.
+
 - [x] Restore likes, comments and shares on the clean first Truth Seeker showcase without repeated Red Team text, using existing footage only; phone/laptop playback and download checked, six tests passed, no generation credits spent.
 - [x] Supply a separate short Truth Seeker tinfoil-hat application cutaway for editing — one approved three-second 720p clip generated using original opening/ending frames; movement sequence checked, audio removed, standalone download supplied, main showcase unchanged.
 
