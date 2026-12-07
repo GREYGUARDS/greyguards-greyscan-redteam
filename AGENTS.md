@@ -6,6 +6,7 @@
 
 - The read-only Master Inject Sandbox is shared by host library and session dashboards, combining canonical demo scripts with owner-scoped durable inject reads and existing participant media renderers; browsing never generates or sends; only an explicit host "Fire live" on an unsent inject in an active session sends via host_fire_prepared_inject, matching the sandpit shelf.
 - Sandbox film downloads prepare a browser File before the download click and resolve private films through existing signed storage access; this preserves mobile user activation without widening access.
+- Character showcase engagement graphics are composited into a separate export of existing footage and referenced by the shared catalogue so sandbox playback and downloaded files match without regenerating the performance.
 - Recorded radio downloads prepare an audio File before the click in the shared radio player; text-only radio never offers a recording download or triggers generation.
 - Public demo playback checkpoints its scenario and progress in sessionStorage, suppresses scroll chaining, and advances canonical scripted injects immediately after decisions; refresh recovery must not restart scoring or trigger AI generation.
 
