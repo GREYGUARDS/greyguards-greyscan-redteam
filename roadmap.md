@@ -1,5 +1,7 @@
 # Current work
 
+- [x] Switch Truth Seeker’s sandbox showcase to the existing clean first take and poster, without repeated Red Team watermarks or new generation.
+
 - [x] Restore the first Truth Seeker showcase with its existing engagement overlays and watermark; add downloads to all recorded radio injects without generating media. Signed-in downloads of all four recordings, MP3 validation, phone film overlay check and nine focused tests passed.
 
 - [x] Truth Seeker GG01 Option A retake: twelve-second film generated with the Northern radio voice reference, expressive moving pauses and brighter, rougher room; later removed from the sandbox at the user's request; the first take is the one in use.

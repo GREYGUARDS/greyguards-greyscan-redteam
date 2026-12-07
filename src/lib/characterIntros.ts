@@ -14,8 +14,8 @@ import leahFilm from '@/assets/character-intros/leah-introduction.mp4.asset.json
 import leahPoster from '@/assets/character-intros/leah-poster.jpg.asset.json';
 import chloeFilm from '@/assets/character-intros/chloe-introduction.mp4.asset.json';
 import chloePoster from '@/assets/character-intros/chloe-poster.jpg.asset.json';
-import truthSeekerFilm from '@/assets/character-intros/truth-seeker-linkedin-showcase.mp4.asset.json';
-import truthSeekerPoster from '@/assets/character-intros/truth-seeker-linkedin-showcase-poster.jpg.asset.json';
+import truthSeekerFilm from '@/assets/character-intros/truth-seeker-showcase.mp4.asset.json';
+import truthSeekerPoster from '@/assets/character-intros/truth-seeker-showcase-poster.jpg.asset.json';
 
 export interface CharacterIntro {
   variant?: string;
